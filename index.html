@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>Ремонт квартир под ключ — от 30 000 ₽/м²</title>
+  <meta name="description" content="Ремонт квартир под ключ от 30 000 ₽/м² по площади пола. Бесплатный замер и расчёт стоимости. Договор, фиксированная смета и поэтапная оплата.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ремонт квартир под ключ — от 30 000 ₽/м²">
+  <meta property="og:description" content="Рассчитайте ориентировочную стоимость ремонта и оставьте заявку на бесплатный замер.">
+  <meta property="og:locale" content="ru_RU">
+  <style>
+    :root {
+      --paper: #f6f3ed;
+      --surface: #fffefa;
+      --ink: #242724;
+      --muted: #62675f;
+      --accent: #b65f43;
+      --accent-dark: #87412d;
+      --line: #dedbd2;
+      --soft: #ebe6dc;
+      --radius: 18px;
+      --shadow: 0 16px 50px rgba(37, 39, 34, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--accent-dark);
+      font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; }
+    h1 { max-width: 760px; margin: 20px 0; font-size: clamp(40px, 8vw, 76px); font-weight: 750; }
+    h2 { margin: 15px 0 14px; font-size: clamp(32px, 5vw, 48px); font-weight: 720; }
+    h3 { font-size: 21px; margin-bottom: 10px; }
+    .lead { max-width: 620px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); }
+    .section { padding: 82px 0; }
+    .section-head { max-width: 690px; margin-bottom: 34px; }
+    .section-head p { color: var(--muted); font-size: 17px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 54px; padding: 0 23px; border: 1px solid var(--accent);
+      border-radius: 999px; background: var(--accent); color: #fff;
+      font-weight: 750; cursor: pointer; transition: .2s ease;
+    }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid #252b25; outline-offset: 3px;
+    }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { color: white; border-color: var(--accent-dark); }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(222,219,210,.8);
+      background: rgba(246,243,237,.94); backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      background: var(--ink); color: var(--paper); font-size: 17px;
+    }
+    .nav-links { display: none; gap: 23px; color: var(--muted); font-size: 14px; font-weight: 650; }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .nav-contact { text-align: right; font-size: 14px; font-weight: 800; }
+    .nav-contact small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .hero { padding: 60px 0 70px; overflow: hidden; }
+    .hero-grid { display: grid; gap: 36px; align-items: center; }
+    .hero-copy { position: relative; z-index: 1; }
+    .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin: 25px 0 24px; }
+    .price-line strong { color: var(--accent-dark); font-size: clamp(27px, 5vw, 40px); letter-spacing: -.04em; }
+    .price-line span { color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 13px 22px; margin-top: 28px; color: var(--muted); font-size: 13px; }
+    .trust-row span::before { content: "✓"; color: var(--accent-dark); font-weight: 900; margin-right: 7px; }
+    .hero-art {
+      min-height: 330px; position: relative; overflow: hidden; border-radius: 28px;
+      background: linear-gradient(140deg, #d9d2c5 0%, #eee8dd 52%, #c8b9a5 100%);
+      box-shadow: var(--shadow);
+    }
+    .room {
+      position: absolute; inset: 12% 9% 0; background: #f8f5ee;
+      clip-path: polygon(0 20%, 55% 0, 100% 20%, 100% 100%, 0 100%);
+      box-shadow: inset 0 0 0 1px rgba(36,39,36,.12);
+    }
+    .room::before {
+      content: ""; position: absolute; left: 10%; top: 22%; width: 38%; height: 53%;
+      border: 10px solid #b8a992; background: linear-gradient(90deg,#d9e0dc 0 46%,#f2eee5 46%);
+      box-shadow: 16px 14px 0 rgba(36,39,36,.08);
+    }
+    .room::after {
+      content: ""; position: absolute; right: 12%; bottom: 0; width: 28%; height: 45%;
+      background: #c4b49e; border-radius: 5px 5px 0 0;
+      box-shadow: -18px -24px 0 -12px #9b8a73;
+    }
+    .art-label {
+      position: absolute; right: 18px; bottom: 18px; z-index: 2; padding: 12px 16px;
+      border-radius: 13px; background: rgba(255,254,250,.92); font-size: 12px; font-weight: 750;
+    }
+    .calc-band { padding: 0 0 40px; }
+    .calc-card {
+      display: grid; gap: 28px; padding: 27px; border: 1px solid var(--line);
+      border-radius: 24px; background: var(--surface); box-shadow: var(--shadow);
+    }
+    .calc-card h2 { font-size: clamp(27px, 4vw, 36px); margin-top: 8px; }
+    .field { display: grid; gap: 7px; }
+    .field label { font-size: 13px; font-weight: 750; }
+    .field input {
+      width: 100%; min-height: 54px; padding: 0 15px; border: 1px solid #c9c6bd;
+      border-radius: 11px; background: #fff; color: var(--ink);
+    }
+    .field input::placeholder { color: #777b74; }
+    .field input:focus { border-color: var(--accent); outline: 2px solid rgba(182,95,67,.16); }
+    .calc-result { padding: 18px; border-radius: 14px; background: var(--paper); }
+    .calc-result small { display: block; color: var(--muted); }
+    .calc-result output { display: block; margin: 3px 0; font-size: clamp(28px, 5vw, 39px); font-weight: 850; letter-spacing: -.04em; }
+    .hint, .error { margin: 0; font-size: 12px; }
+    .hint { color: var(--muted); }
+    .error { min-height: 18px; color: #a12e24; }
+    .form-grid { display: grid; gap: 12px; }
+    .form-note { color: var(--muted); font-size: 11px; margin: 0; }
+    .success {
+      display: none; padding: 14px 16px; border-radius: 12px;
+      background: #e8eee5; color: #263d2b; font-size: 14px; font-weight: 700;
+    }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .service-card, .step-card, .proof-card, .review-card, .faq-item {
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    }
+    .service-card { min-height: 190px; padding: 23px; }
+    .icon-box {
+      display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 24px;
+      border-radius: 13px; background: var(--soft); color: var(--accent-dark);
+    }
+    .icon-box svg { width: 22px; height: 22px; }
+    .service-card p, .step-card p, .proof-card p, .review-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .steps { display: grid; gap: 12px; counter-reset: step; }
+    .step-card { position: relative; padding: 23px; counter-increment: step; }
+    .step-card::before {
+      content: "0" counter(step); display: block; margin-bottom: 20px;
+      color: var(--accent-dark); font-size: 13px; font-weight: 850; letter-spacing: .08em;
+    }
+    .protection { background: #eae5da; }
+    .protection-grid { display: grid; gap: 28px; align-items: center; }
+    .protection-list { display: grid; gap: 13px; }
+    .protection-item { display: flex; gap: 14px; align-items: flex-start; }
+    .check {
+      flex: 0 0 27px; display: grid; place-items: center; width: 27px; height: 27px;
+      border-radius: 50%; background: var(--ink); color: white; font-size: 13px;
+    }
+    .protection-item strong { display: block; margin-bottom: 3px; }
+    .protection-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    .note-panel { padding: 27px; border-radius: 20px; background: var(--ink); color: white; }
+    .note-panel p { color: #e1e2dc; }
+    .note-panel .eyebrow { color: #e4a58d; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .project { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .before-after { display: grid; grid-template-columns: 1fr 1fr; min-height: 115px; }
+    .placeholder {
+      display: flex; align-items: end; padding: 10px; color: #424740; font-size: 10px;
+      font-weight: 850; letter-spacing: .08em; text-transform: uppercase;
+      background: repeating-linear-gradient(135deg,#ddd7ca,#ddd7ca 12px,#e9e4da 12px,#e9e4da 24px);
+    }
+    .placeholder + .placeholder {
+      background: linear-gradient(145deg,#e7e1d6,#cfc3b1);
+    }
+    .project-info { padding: 13px; }
+    .project-info strong { display: block; font-size: 14px; }
+    .project-info p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .replace { color: var(--accent-dark); font-weight: 800; }
+    .reviews { display: grid; gap: 14px; }
+    .review-card { padding: 23px; }
+    .review-card .quote { margin: 14px 0 18px; color: var(--muted); font-size: 14px; }
+    .review-card strong { display: block; font-size: 14px; }
+    .review-card small { color: var(--muted); }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { padding: 0 20px; }
+    .faq-item summary {
+      position: relative; padding: 19px 30px 19px 0; cursor: pointer; list-style: none;
+      font-weight: 750;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; position: absolute; right: 0; top: 14px; color: var(--accent-dark);
+      font-size: 25px; font-weight: 500;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-answer { max-width: 780px; padding: 0 0 19px; color: var(--muted); font-size: 14px; }
+    .final-cta { padding: 76px 0; background: var(--ink); color: white; }
+    .final-grid { display: grid; gap: 30px; align-items: center; }
+    .final-cta .lead { color: #d5d8d1; }
+    .final-cta h2 { max-width: 620px; }
+    .final-form {
+      display: grid; gap: 12px; padding: 23px; border-radius: 20px;
+      background: var(--surface); color: var(--ink);
+    }
+    .final-form .field label { color: var(--ink); }
+    .footer { padding: 45px 0 95px; background: #1b1e1b; color: #f4f1e9; }
+    .footer-grid { display: grid; gap: 25px; }
+    .footer p, .footer a, .footer small { color: #c4c8c0; }
+    .footer a { text-decoration: underline; text-underline-offset: 3px; }
+    .footer h3 { font-size: 15px; letter-spacing: 0; }
+    .footer-bottom { display: flex; flex-wrap: wrap; gap: 12px 25px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #414640; }
+    .mobile-bar {
+      position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: flex;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,254,250,.96); border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 24px rgba(0,0,0,.06);
+    }
+    .mobile-bar .btn { width: 100%; min-height: 50px; }
+    @media (min-width: 650px) {
+      .nav-links { display: flex; }
+      .hero { padding: 82px 0 90px; }
+      .hero-grid { grid-template-columns: 1.05fr .95fr; }
+      .hero-art { min-height: 430px; }
+      .calc-card { grid-template-columns: 1fr 1fr; padding: 36px; align-items: center; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .before-after { min-height: 145px; }
+      .reviews { grid-template-columns: repeat(3, 1fr); }
+      .protection-grid { grid-template-columns: 1.1fr .9fr; }
+      .final-grid { grid-template-columns: 1fr .8fr; }
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+    @media (min-width: 950px) {
+      .wrap { width: min(1120px, calc(100% - 64px)); }
+      .cards { grid-template-columns: repeat(4, 1fr); }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .section { padding: 105px 0; }
+      .calc-band { padding-bottom: 55px; }
+      .calc-card { padding: 42px; }
+      .mobile-bar { display: none; }
+      .footer { padding-bottom: 45px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark">Р</span><span>РЕМОНТ<span style="color:var(--accent)"> / </span>ПОД КЛЮЧ</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#services">Состав работ</a><a href="#process">Этапы</a><a href="#projects">Работы</a><a href="#faq">Вопросы</a>
+      </nav>
+      <div class="nav-contact">
+        <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        <small>Заменить на телефон компании</small>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Ремонт квартир под ключ</span>
+          <h1>Ремонт без сюрпризов в смете и сроках</h1>
+          <p class="lead">Берём на себя весь комплекс работ — от демонтажа до финишной отделки. Стоимость и порядок работ фиксируем в договоре.</p>
+          <div class="price-line"><strong>от 30 000 ₽/м²</strong><span>по площади пола, под ключ</span></div>
+          <div class="hero-actions">
+            <a class="btn" href="#calculator">Рассчитать стоимость</a>
+            <a class="btn btn-outline" href="#process">Как мы работаем</a>
+          </div>
+          <div class="trust-row"><span>Бесплатный замер</span><span>Смета до начала работ</span><span>Оплата по этапам</span></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Стилизованная иллюстрация светлой отремонтированной комнаты">
+          <div class="room"></div><div class="art-label">Пространство, готовое к жизни</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-band" id="calculator">
+      <div class="wrap">
+        <div class="calc-card">
+          <div>
+            <span class="eyebrow">Предварительный расчёт</span>
+            <h2>Узнайте ориентир по стоимости ремонта</h2>
+            <p class="lead" style="font-size:15px">Введите площадь квартиры. Расчёт обновится автоматически — без звонка и регистрации.</p>
+            <div class="field">
+              <label for="area">Площадь квартиры, м²</label>
+              <input id="area" type="number" inputmode="decimal" min="1" max="10000" step="0.1" placeholder="Например, 55" aria-describedby="area-error">
+              <p class="error" id="area-error" aria-live="polite"></p>
+            </div>
+            <p class="hint">Формула: площадь × 30 000 ₽. Это предварительный ориентир; итоговая смета составляется после замера и согласования объёма работ.</p>
+          </div>
+          <div>
+            <div class="calc-result">
+              <small>Ориентировочная стоимость</small>
+              <output id="total" aria-live="polite">— ₽</output>
+              <small>30 000 ₽/м² по площади пола</small>
+            </div>
+            <form class="lead-form" data-form>
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field"><label for="calc-name">Ваше имя</label><input id="calc-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+                <div class="field"><label for="calc-phone">Телефон</label><input id="calc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+                <button class="btn" type="submit">Получить смету</button>
+                <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных согласно политике конфиденциальности.</p>
+                <div class="success" role="status">Спасибо! Заявка подготовлена. Подключите отправку в CRM, Telegram или на email.</div>
+                <p class="error form-error" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Состав услуги</span><h2>Все основные работы — в одном договоре</h2><p>Состав и объём фиксируем в смете до старта. Ниже — базовый перечень работ, который нужно сверить с вашим фактическим предложением.</p></div>
+        <div class="cards">
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M6 4l14 14M4 8l4-4M16 20l4-4"/></svg></div><h3>Демонтаж</h3><p>Снятие старой отделки, демонтаж перегородок и подготовка помещений.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM8 8h8v8H8zM12 2v2M12 20v2"/></svg></div><h3>Электрика</h3><p>Разводка кабеля, монтаж точек, выключателей и розеток по проекту.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M7 5v8a5 5 0 0 0 10 0V5M12 18v4"/></svg></div><h3>Сантехника</h3><p>Разводка водоснабжения и канализации, подготовка сантехнических точек.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19h18M5 19V9l7-5 7 5v10M9 19v-6h6v6"/></svg></div><h3>Стяжка пола</h3><p>Подготовка основания и устройство стяжки с учётом уровня пола.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M4 4h6M14 20h6M4 14v6"/></svg></div><h3>Штукатурка</h3><p>Выравнивание стен и подготовка поверхностей к чистовой отделке.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 17 7-7 4 4 7-7M3 21h18M5 3h14v18H5z"/></svg></div><h3>Плитка и полы</h3><p>Укладка плитки, керамогранита и напольных покрытий.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V4h16v16M4 12h16M12 4v16"/></svg></div><h3>Покраска и отделка</h3><p>Шпаклёвка, окраска стен и потолков, финишная отделка поверхностей.</p></article>
+          <article class="service-card"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18H5zM9 3v18M15 12h.01"/></svg></div><h3>Двери и завершение</h3><p>Установка межкомнатных дверей, монтаж завершающих элементов.</p></article>
+        </div>
+        <p class="hint" style="margin-top:18px">Важно: материалы, мебель и техника в цену 30 000 ₽/м² не включены — подтвердите или измените этот пункт перед публикацией.</p>
+      </div>
+    </section>
+
+    <section class="section" id="process" style="background:var(--surface)">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Понятный процесс</span><h2>Вы знаете, что происходит на каждом этапе</h2><p>До начала работ согласуем объём, стоимость, график и правила приёмки.</p></div>
+        <div class="steps">
+          <article class="step-card"><h3>Заявка и разговор</h3><p>Уточняем адрес, площадь, состояние квартиры и ваши задачи.</p></article>
+          <article class="step-card"><h3>Бесплатный замер</h3><p>Выезжаем на объект, проверяем объёмы и технические условия.</p></article>
+          <article class="step-card"><h3>Смета и договор</h3><p>Согласуем перечень работ, стоимость, сроки и этапы оплаты.</p></article>
+          <article class="step-card"><h3>Подготовка объекта</h3><p>Составляем график, организуем выход бригады и начало работ.</p></article>
+          <article class="step-card"><h3>Ремонт и контроль</h3><p>Выполняем этапы, отправляем фотоотчёты и согласуем важные решения.</p></article>
+          <article class="step-card"><h3>Приёмка по акту</h3><p>Проверяем результат вместе с вами, устраняем замечания по договору.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section protection">
+      <div class="wrap protection-grid">
+        <div>
+          <span class="eyebrow">Защита заказчика</span><h2>Стоимость и правила известны до начала ремонта</h2>
+          <div class="protection-list">
+            <div class="protection-item"><span class="check">✓</span><div><strong>Фиксированная смета</strong><p>Согласованный перечень и стоимость работ закрепляем в документах. Дополнительные работы — только после согласования.</p></div></div>
+            <div class="protection-item"><span class="check">✓</span><div><strong>Договор с понятными условиями</strong><p>В договоре указываем объём, сроки, порядок приёмки и ответственность сторон.</p></div></div>
+            <div class="protection-item"><span class="check">✓</span><div><strong>Оплата по этапам</strong><p>Оплата привязана к согласованным этапам и их приёмке.</p></div></div>
+            <div class="protection-item"><span class="check">✓</span><div><strong>Фотоотчёты и гарантия</strong><p>Показываем ход работ. Срок и условия гарантии указываются в договоре.</p></div></div>
+          </div>
+        </div>
+        <aside class="note-panel"><span class="eyebrow">Без неприятных неожиданностей</span><h3 style="font-size:27px;margin-top:18px">Никаких дополнительных работ без вашего согласия</h3><p>Если в процессе обнаружится скрытая проблема, объясним варианты, рассчитаем изменение и согласуем его с вами до выполнения.</p><p class="replace">ЗАМЕНИТЬ: срок гарантии и точные условия договора.</p></aside>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Примеры работ</span><h2>Результат, который можно проверить</h2><p>Добавьте реальные фотографии объектов, параметры и согласованные с заказчиками данные. Не публикуйте вымышленные кейсы.</p></div>
+        <div class="projects">
+          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 01 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 02 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 03 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 04 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 05 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 06 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--surface)">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Отзывы клиентов</span><h2>Отзывы — только от реальных заказчиков</h2><p>Замените блоки подтверждёнными отзывами с разрешения клиентов.</p></div>
+        <div class="reviews">
+          <article class="review-card"><span class="replace">ЗАМЕНИТЬ ОТЗЫВ</span><p class="quote">«Здесь разместите реальный отзыв клиента о ходе ремонта, соблюдении сметы и результате».</p><strong>Имя клиента — заменить</strong><small>Объект / район — заменить</small></article>
+          <article class="review-card"><span class="replace">ЗАМЕНИТЬ ОТЗЫВ</span><p class="quote">«Здесь разместите реальный отзыв клиента о коммуникации, сроках и качестве работ».</p><strong>Имя клиента — заменить</strong><small>Объект / район — заменить</small></article>
+          <article class="review-card"><span class="replace">ЗАМЕНИТЬ ОТЗЫВ</span><p class="quote">«Здесь разместите реальный отзыв клиента о приёмке квартиры и работе по договору».</p><strong>Имя клиента — заменить</strong><small>Объект / район — заменить</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Частые вопросы</span><h2>До заявки — без неясных условий</h2></div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Что не входит в цену 30 000 ₽/м²?</summary><div class="faq-answer">В базовом варианте в цену не включены черновые и чистовые материалы, мебель и бытовая техника. Сверьте этот список со своим предложением и подробно закрепите исключения в смете.</div></details>
+          <details class="faq-item"><summary>Как площадь влияет на итоговую цену?</summary><div class="faq-answer">Предварительный расчёт — площадь пола × 30 000 ₽. Итог зависит от фактических объёмов, состояния квартиры, состава работ и согласованных дополнительных задач. Финальная смета составляется после замера.</div></details>
+          <details class="faq-item"><summary>Кто закупает материалы?</summary><div class="faq-answer">Порядок закупки нужно согласовать до договора: укажите, кто выбирает, оплачивает, доставляет и принимает материалы. <span class="replace">ЗАМЕНИТЬ на фактический порядок вашей компании.</span></div></details>
+          <details class="faq-item"><summary>Как контролировать ход ремонта?</summary><div class="faq-answer">Предусмотрите регулярные фотоотчёты, контакт ответственного прораба и согласованные контрольные точки. <span class="replace">ЗАМЕНИТЬ на ваш реальный регламент.</span></div></details>
+          <details class="faq-item"><summary>Как производится оплата?</summary><div class="faq-answer">Предусмотрена оплата по этапам, если это соответствует вашим условиям. График, суммы и основания для оплаты фиксируются в договоре и смете.</div></details>
+          <details class="faq-item"><summary>Что будет, если сроки задержатся?</summary><div class="faq-answer">Порядок уведомления, причины переноса, обновлённый график и ответственность сторон должны быть прописаны в договоре. Не обещайте сроки, пока они не подтверждены после осмотра объекта.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="request">
+      <div class="wrap final-grid">
+        <div><span class="eyebrow">Следующий шаг</span><h2>Начните с бесплатного замера и понятной сметы</h2><p class="lead">Расскажите о квартире — обсудим задачу, согласуем время замера и подготовим расчёт.</p><div class="price-line"><strong style="color:#e4a58d">от 30 000 ₽/м²</strong><span style="color:#d5d8d1">по площади пола, под ключ</span></div></div>
+        <form class="final-form lead-form" data-form>
+          <h3>Оставить заявку</h3>
+          <div class="field"><label for="final-name">Ваше имя</label><input id="final-name" name="name" autocomplete="name" placeholder="Имя" required></div>
+          <div class="field"><label for="final-phone">Телефон</label><input id="final-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+          <button class="btn" type="submit">Рассчитать стоимость</button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          <div class="success" role="status">Спасибо! Заявка подготовлена. Подключите отправку в CRM, Telegram или на email.</div>
+          <p class="error form-error" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="#top"><span class="brand-mark">Р</span><span>РЕМОНТ / ПОД КЛЮЧ</span></a><p style="margin-top:16px">Ремонт квартир под ключ от 30 000 ₽/м² по площади пола.</p><small class="replace">Название компании — заменить</small></div>
+        <div><h3>Контакты</h3><p><a href="tel:+70000000000">+7 (000) 000-00-00</a><br><span class="replace">Мессенджер: ссылка заменить</span><br><a href="mailto:hello@example.com">hello@example.com</a><br><span class="replace">Адрес офиса: заменить</span></p></div>
+        <div><h3>Работаем</h3><p><span class="replace">Город и область — заменить</span><br><span class="replace">Реквизиты компании — заменить</span></p><p><a href="#" onclick="alert('Добавьте ссылку на опубликованную политику конфиденциальности.'); return false;">Политика конфиденциальности — заменить</a></p></div>
+      </div>
+      <div class="footer-bottom"><small>© <span id="year"></span> <span class="replace">Название компании</span>. Все права защищены.</small><small>Информация на странице не является публичной офертой.</small></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar"><a class="btn" href="#request">Оставить заявку на замер</a></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const RATE = 30000;
+      const areaInput = document.getElementById("area");
+      const totalOutput = document.getElementById("total");
+      const areaError = document.getElementById("area-error");
+      const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+
+      function calculate() {
+        const raw = areaInput.value.trim();
+        if (!raw) {
+          totalOutput.textContent = "— ₽";
+          areaError.textContent = "";
+          return;
+        }
+        const normalized = raw.replace(",", ".");
+        const area = Number(normalized);
+        if (!/^\d+([.,]\d+)?$/.test(raw) || !Number.isFinite(area) || area <= 0 || area > 10000) {
+          totalOutput.textContent = "— ₽";
+          areaError.textContent = "Введите корректную площадь числом больше 0.";
+          return;
+        }
+        areaError.textContent = "";
+        totalOutput.textContent = money.format(Math.round(area * RATE)) + " ₽";
+      }
+      areaInput.addEventListener("input", calculate);
+
+      function formatPhone(value) {
+        let digits = value.replace(/\D/g, "");
+        if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+        if (digits.startsWith("7")) digits = digits.slice(0, 11);
+        else digits = ("7" + digits).slice(0, 11);
+        const d = digits.slice(1);
+        let result = "+7";
+        if (d.length) result += " (" + d.slice(0, 3);
+        if (d.length >= 3) result += ")";
+        if (d.length > 3) result += " " + d.slice(3, 6);
+        if (d.length > 6) result += "-" + d.slice(6, 8);
+        if (d.length > 8) result += "-" + d.slice(8, 10);
+        return result;
+      }
+      document.querySelectorAll('input[type="tel"]').forEach(input => {
+        input.addEventListener("input", () => {
+          const start = input.selectionStart;
+          input.value = formatPhone(input.value);
+          try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) {}
+        });
+      });
+
+      // ЗАГЛУШКА: подключите здесь реальную отправку на backend / CRM / Telegram-бот / email.
+      // Не размещайте секретные токены Telegram или CRM в публичном HTML-файле.
+      async function sendLead(payload) {
+        console.log("Заявка для подключения интеграции:", payload);
+        // Пример: return fetch("https://ваш-домен.ru/api/leads", {
+        //   method: "POST", headers: {"Content-Type": "application/json"},
+        //   body: JSON.stringify(payload)
+        // });
+        return { ok: true, demo: true };
+      }
+
+      document.querySelectorAll("[data-form]").forEach(form => {
+        form.addEventListener("submit", async event => {
+          event.preventDefault();
+          const nameInput = form.querySelector('input[name="name"]');
+          const phoneInput = form.querySelector('input[name="phone"]');
+          const error = form.querySelector(".form-error");
+          const success = form.querySelector(".success");
+          const name = nameInput.value.trim();
+          const phone = phoneInput.value.replace(/\D/g, "");
+          error.textContent = "";
+          success.style.display = "none";
+
+          if (name.length < 2) {
+            error.textContent = "Укажите имя (не менее двух символов).";
+            nameInput.focus();
+            return;
+          }
+          if (phone.length !== 11 || !phone.startsWith("7")) {
+            error.textContent = "Введите корректный российский номер телефона.";
+            phoneInput.focus();
+            return;
+          }
+
+          const payload = {
+            name,
+            phone: "+" + phone,
+            source: form.closest("#calculator") ? "calculator" : "final_form",
+            area: areaInput.value.trim() || null,
+            estimated_cost: areaInput.value && !areaError.textContent
+              ? Math.round(Number(areaInput.value.replace(",", ".")) * RATE) : null
+          };
+          const submit = form.querySelector('button[type="submit"]');
+          submit.disabled = true;
+          submit.textContent = "Отправляем…";
+          try {
+            const result = await sendLead(payload);
+            if (!result || result.ok !== true) throw new Error("Не удалось отправить заявку");
+            success.style.display = "block";
+            form.reset();
+          } catch (e) {
+            error.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.";
+          } finally {
+            submit.disabled = false;
+            submit.textContent = form.closest("#calculator") ? "Получить смету" : "Рассчитать стоимость";
+          }
+        });
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
