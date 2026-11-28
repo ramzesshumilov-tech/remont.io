@@ -163,21 +163,23 @@
     .note-panel { padding: 27px; border-radius: 20px; background: var(--ink); color: white; }
     .note-panel p { color: #e1e2dc; }
     .note-panel .eyebrow { color: #e4a58d; }
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .project { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-    .before-after { display: grid; grid-template-columns: 1fr 1fr; min-height: 115px; }
-    .placeholder {
-      display: flex; align-items: end; padding: 10px; color: #424740; font-size: 10px;
-      font-weight: 850; letter-spacing: .08em; text-transform: uppercase;
-      background: repeating-linear-gradient(135deg,#ddd7ca,#ddd7ca 12px,#e9e4da 12px,#e9e4da 24px);
-    }
-    .placeholder + .placeholder {
-      background: linear-gradient(145deg,#e7e1d6,#cfc3b1);
-    }
-    .project-info { padding: 13px; }
-    .project-info strong { display: block; font-size: 14px; }
-    .project-info p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
-    .replace { color: var(--accent-dark); font-weight: 800; }
+    .gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .gallery-filter { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 13px; font-weight: 750; }
+    .gallery-filter[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .gallery-card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .gallery-open { display: block; width: 100%; padding: 0; border: 0; background: #e9e5dd; cursor: zoom-in; text-align: left; }
+    .gallery-open img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+    .gallery-open:hover img { transform: scale(1.025); }
+    .gallery-info { padding: 13px 15px 15px; }
+    .gallery-info strong { display: block; font-size: 14px; line-height: 1.4; }
+    .gallery-tag { display: inline-block; margin-top: 8px; color: var(--accent-dark); font-size: 11px; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+    .gallery-card[hidden] { display: none; }
+    .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(15,17,16,.92); }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: min(1100px,94vw); max-height: 84vh; object-fit: contain; border-radius: 8px; }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: transparent; color: white; font-size: 28px; cursor: pointer; }
+    .lightbox-caption { position: absolute; bottom: 14px; left: 20px; right: 20px; color: white; text-align: center; font-size: 13px; }
     .reviews { display: grid; gap: 14px; }
     .review-card { padding: 23px; }
     .review-card .quote { margin: 14px 0 18px; color: var(--muted); font-size: 14px; }
@@ -246,7 +248,9 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
-  </style>
+      @media (max-width: 760px) { .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .gallery-info { padding: 10px; } .gallery-info strong { font-size: 12px; } }
+    @media (max-width: 430px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-open img { aspect-ratio: 16 / 11; } }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -367,17 +371,99 @@
 
     <section class="section" id="projects">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">Примеры работ</span><h2>Результат, который можно проверить</h2><p>Добавьте реальные фотографии объектов, параметры и согласованные с заказчиками данные. Не публикуйте вымышленные кейсы.</p></div>
-        <div class="projects">
-          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 01 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
-          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 02 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
-          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 03 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
-          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 04 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
-          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 05 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
-          <article class="project"><div class="before-after"><div class="placeholder">До · фото заменить</div><div class="placeholder">После · фото заменить</div></div><div class="project-info"><strong>Объект 06 — <span class="replace">ЗАМЕНИТЬ</span></strong><p>Площадь: заменить · Срок: заменить · Стоимость: заменить</p></div></article>
+        <div class="section-head"><span class="eyebrow">Портфолио</span><h2>Наши работы</h2><p>Фотографии реальных объектов: готовые интерьеры и отдельные этапы отделочных работ. Нажмите на фото, чтобы рассмотреть детали.</p></div>
+        <div class="gallery-filters" role="group" aria-label="Фильтр фотографий работ">
+          <button class="gallery-filter" type="button" data-filter="all" aria-pressed="true">Все работы</button>
+          <button class="gallery-filter" type="button" data-filter="interior" aria-pressed="false">Интерьеры</button>
+          <button class="gallery-filter" type="button" data-filter="bathroom" aria-pressed="false">Ванные комнаты</button>
+          <button class="gallery-filter" type="button" data-filter="commercial" aria-pressed="false">Коммерческие помещения</button>
+          <button class="gallery-filter" type="button" data-filter="process" aria-pressed="false">В процессе ремонта</button>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card" data-category="interior">
+            <button class="gallery-open" type="button" data-full="images/room-flooring.webp" data-caption="Комната с чистовой отделкой">
+              <img src="images/room-flooring.webp" alt="Комната с чистовой отделкой" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Комната с чистовой отделкой</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="process">
+            <button class="gallery-open" type="button" data-full="images/bathroom-tiling-stage.webp" data-caption="Санузел: отделка плиткой и монтаж сантехники">
+              <img src="images/bathroom-tiling-stage.webp" alt="Санузел: отделка плиткой и монтаж сантехники" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Санузел: отделка плиткой и монтаж сантехники</strong><span class="gallery-tag">В процессе</span></div>
+          </article>\n          <article class="gallery-card" data-category="bathroom">
+            <button class="gallery-open" type="button" data-full="images/bathroom-marble.webp" data-caption="Ванная комната с крупноформатной плиткой">
+              <img src="images/bathroom-marble.webp" alt="Ванная комната с крупноформатной плиткой" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Ванная комната с крупноформатной плиткой</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="commercial">
+            <button class="gallery-open" type="button" data-full="images/commercial-preparation.webp" data-caption="Подготовка коммерческого помещения">
+              <img src="images/commercial-preparation.webp" alt="Подготовка коммерческого помещения" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Подготовка коммерческого помещения</strong><span class="gallery-tag">В процессе</span></div>
+          </article>\n          <article class="gallery-card" data-category="interior">
+            <button class="gallery-open" type="button" data-full="images/kitchen-living.webp" data-caption="Кухня-гостиная с отделкой пола и стен">
+              <img src="images/kitchen-living.webp" alt="Кухня-гостиная с отделкой пола и стен" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Кухня-гостиная с отделкой пола и стен</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="bathroom">
+            <button class="gallery-open" type="button" data-full="images/bathroom-vanity.webp" data-caption="Ванная комната: мебель, ванна и облицовка">
+              <img src="images/bathroom-vanity.webp" alt="Ванная комната: мебель, ванна и облицовка" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Ванная комната: мебель, ванна и облицовка</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="process">
+            <button class="gallery-open" type="button" data-full="images/hallway-finishing.webp" data-caption="Отделка прихожей и декоративные элементы">
+              <img src="images/hallway-finishing.webp" alt="Отделка прихожей и декоративные элементы" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Отделка прихожей и декоративные элементы</strong><span class="gallery-tag">В процессе</span></div>
+          </article>\n          <article class="gallery-card" data-category="process">
+            <button class="gallery-open" type="button" data-full="images/shower-tiling.webp" data-caption="Укладка плитки в душевой зоне">
+              <img src="images/shower-tiling.webp" alt="Укладка плитки в душевой зоне" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Укладка плитки в душевой зоне</strong><span class="gallery-tag">В процессе</span></div>
+          </article>\n          <article class="gallery-card" data-category="interior">
+            <button class="gallery-open" type="button" data-full="images/bay-window-room.webp" data-caption="Комната с эркером и декоративным потолком">
+              <img src="images/bay-window-room.webp" alt="Комната с эркером и декоративным потолком" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Комната с эркером и декоративным потолком</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="interior">
+            <button class="gallery-open" type="button" data-full="images/wood-room-floor.webp" data-caption="Отделка помещения с деревянной обшивкой">
+              <img src="images/wood-room-floor.webp" alt="Отделка помещения с деревянной обшивкой" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Отделка помещения с деревянной обшивкой</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="commercial">
+            <button class="gallery-open" type="button" data-full="images/commercial-fitout.webp" data-caption="Отделка торгового помещения">
+              <img src="images/commercial-fitout.webp" alt="Отделка торгового помещения" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Отделка торгового помещения</strong><span class="gallery-tag">В процессе</span></div>
+          </article>\n          <article class="gallery-card" data-category="process">
+            <button class="gallery-open" type="button" data-full="images/bathroom-wall-tiling.webp" data-caption="Облицовка стен душевой плиткой">
+              <img src="images/bathroom-wall-tiling.webp" alt="Облицовка стен душевой плиткой" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Облицовка стен душевой плиткой</strong><span class="gallery-tag">В процессе</span></div>
+          </article>\n          <article class="gallery-card" data-category="interior">
+            <button class="gallery-open" type="button" data-full="images/billiard-room.webp" data-caption="Отделка помещения с бильярдной зоной">
+              <img src="images/billiard-room.webp" alt="Отделка помещения с бильярдной зоной" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Отделка помещения с бильярдной зоной</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="bathroom">
+            <button class="gallery-open" type="button" data-full="images/shower-cabin.webp" data-caption="Душевая зона с прозрачным ограждением">
+              <img src="images/shower-cabin.webp" alt="Душевая зона с прозрачным ограждением" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Душевая зона с прозрачным ограждением</strong><span class="gallery-tag">Готовый интерьер</span></div>
+          </article>\n          <article class="gallery-card" data-category="process">
+            <button class="gallery-open" type="button" data-full="images/bathroom-install.webp" data-caption="Монтаж сантехники и отделка санузла">
+              <img src="images/bathroom-install.webp" alt="Монтаж сантехники и отделка санузла" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-info"><strong>Монтаж сантехники и отделка санузла</strong><span class="gallery-tag">В процессе</span></div>
+          </article>
         </div>
       </div>
     </section>
+    <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+      <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+      <img src="" alt="">
+      <div class="lightbox-caption"></div>
+    </div>
 
     <section class="section" style="background:var(--surface)">
       <div class="wrap">
@@ -540,6 +626,44 @@
             submit.textContent = form.closest("#calculator") ? "Получить смету" : "Рассчитать стоимость";
           }
         });
+      });
+
+      const galleryCards = [...document.querySelectorAll(".gallery-card")];
+      document.querySelectorAll(".gallery-filter").forEach(button => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          document.querySelectorAll(".gallery-filter").forEach(item =>
+            item.setAttribute("aria-pressed", String(item === button)));
+          galleryCards.forEach(card => {
+            card.hidden = filter !== "all" && card.dataset.category !== filter;
+          });
+        });
+      });
+
+      const lightbox = document.getElementById("galleryLightbox");
+      const lightboxImage = lightbox.querySelector("img");
+      const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+      const closeLightbox = () => {
+        lightbox.classList.remove("is-open");
+        lightboxImage.src = "";
+        document.body.style.overflow = "";
+      };
+      document.querySelectorAll(".gallery-open").forEach(button => {
+        button.addEventListener("click", () => {
+          lightboxImage.src = button.dataset.full;
+          lightboxImage.alt = button.dataset.caption;
+          lightboxCaption.textContent = button.dataset.caption;
+          lightbox.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+          lightbox.querySelector(".lightbox-close").focus();
+        });
+      });
+      lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
       });
 
       document.getElementById("year").textContent = new Date().getFullYear();
